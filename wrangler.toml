@@ -1,0 +1,36 @@
+name = "luminachat"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+[vars]
+MAIL_FALLBACK = "LuminaCHAT <no-reply@ai.luminasouls.xyz>"
+MAIL_FROM = "LuminaCHAT <no-reply@chat.luminasouls.xyz>"
+# Secrets (set with `wrangler secret put`, never commit): FCM_SA, TURN_KEY_ID, TURN_TOKEN
+
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "Hub"
+
+[[services]]
+binding = "LAI"
+service = "luminasouls-ai"
+entrypoint = "ChatAI"
+
+[[services]]
+binding = "MAILER"
+service = "luminasouls-ai"
+entrypoint = "Mailer"
+
+[[kv_namespaces]]
+binding = "MEDIA"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+[[rules]]
+type = "Data"
+globs = ["**/*.webp", "**/*.png"]
+fallthrough = true
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
